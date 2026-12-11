@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico patrimonial · José de Freitas, MFin</title>
+<meta name="description" content="20 preguntas para ver en qué punto están las decisiones de tu patrimonio. Unos 12 minutos. Sin pedir tu correo.">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5B0015">
+<link rel="canonical" href="https://josedefreitasmfin.github.io/diagnostico/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="José de Freitas, MFin">
+<meta property="og:title" content="Diagnóstico patrimonial">
+<meta property="og:description" content="20 preguntas para ver en qué punto están las decisiones de tu patrimonio. Unos 12 minutos. Sin pedir tu correo.">
+<meta property="og:url" content="https://josedefreitasmfin.github.io/diagnostico/">
+<meta property="og:image" content="https://josedefreitasmfin.github.io/diagnostico/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="en-portada">
+<main class="marco">
+  <noscript><p class="caja-ns">Para hacer el Diagnóstico en pantalla hace falta activar JavaScript. También puedes <a href="diagnostico.pdf">descargarlo en PDF</a> y hacerlo en papel.</p></noscript>
+
+  <header class="cabecera">
+    <img src="img/jdf_burdeos.svg" alt="">
+    <span class="firma">José de Freitas, MFin</span>
+  </header>
+
+  <div class="progreso no-imprimir" id="progreso" hidden>
+    <div class="texto"><span class="etiqueta" id="progreso-parte"></span><span class="etiqueta suave" id="progreso-num"></span></div>
+    <div class="barra"><i id="progreso-barra"></i></div>
+  </div>
+
+  <!-- Portada -->
+  <section class="paso portada activo" id="paso-0">
+    <span class="etiqueta">Diagnóstico patrimonial</span>
+    <h1>¿En qué punto están las decisiones de tu patrimonio?</h1>
+    <p class="entrada">Veinte preguntas sobre para qué es tu dinero, qué no puede fallar, cuánto riesgo puedes sostener, qué tienes y cómo lo revisas.</p>
+    <p>Al terminar verás un mapa de tus decisiones, los hábitos que conviene vigilar y las preguntas que tienes pendientes. No es una nota ni un perfil: es un punto de partida.</p>
+    <div class="datos">
+      <div><strong>20</strong>preguntas</div>
+      <div><strong>12 min</strong>aproximadamente</div>
+      <div><strong>Sin</strong>pedir tu correo</div>
+    </div>
+    <p class="aviso-corto">Las preguntas son orientativas y no cubren todas las situaciones. No es asesoramiento ni una recomendación de inversión. No pide tu correo, y tus respuestas no salen de tu navegador.</p>
+    <div class="acciones"><button class="boton" data-ir="1">Empezar</button><a class="enlace" href="diagnostico.pdf" target="_blank">¿Prefieres en papel? Descarga el PDF</a></div>
+  </section>
+
+  <!-- Parte 1 · Tu foto -->
+  <section class="paso" id="paso-1">
+    <header>
+      <span class="etiqueta">Parte 1 de 6 · Tu foto</span>
+      <h2>¿Cómo se reparte hoy tu patrimonio, aproximadamente?</h2>
+      <p>Opcional. En porcentajes, nunca en importes. Puedes saltarla.</p>
+    </header>
+    <div class="reparto" id="reparto"></div>
+    <div class="suma" id="suma">Suma: 0 %</div>
+    <p class="pequeno suave" id="suma-aviso" hidden>Para ver las notas sobre tu foto, la suma debe ser 100 %.</p>
+    <div class="acciones">
+      <button class="boton" data-ir="2">Siguiente</button>
+      <button class="enlace" id="saltar-foto">Saltar esta parte</button>
+    </div>
+  </section>
+
+  <!-- Partes 2 a 6: se generan desde datos.js -->
+  <div id="bloques"></div>
+
+  <!-- Resultado -->
+  <section class="paso resultado" id="paso-7">
+    <header>
+      <span class="etiqueta">Tu resultado</span>
+      <h2>Tu mapa de decisiones</h2>
+      <p class="fecha" id="fecha"></p>
+    </header>
+
+    <section>
+      <p>Cada fila es una de las cinco preguntas que ordenan un patrimonio. Cada punto, una de tus respuestas.</p>
+      <div class="leyenda">
+        <span><i class="punto claro"></i> Claro</span>
+        <span><i class="punto revisar"></i> Por revisar</span>
+        <span><i class="punto decidir"></i> Por decidir</span>
+      </div>
+      <div class="mapa" id="mapa"></div>
+    </section>
+
+    <section id="sec-nota" hidden>
+      <span class="etiqueta">Una nota sobre tu riesgo</span>
+      <ul class="lista"><li id="nota-riesgo"></li></ul>
+    </section>
+
+    <section id="sec-foto" hidden>
+      <span class="etiqueta">Tu foto</span>
+      <h3>Cómo se reparte hoy</h3>
+      <div class="foto" id="foto"></div>
+      <div class="foto-leyenda" id="foto-leyenda"></div>
+      <ul class="lista" id="foto-avisos"></ul>
+    </section>
+
+    <section>
+      <span class="etiqueta">Hábitos a vigilar</span>
+      <h3>Lo que puede costarte dinero sin que se note</h3>
+      <ul class="lista" id="habitos"></ul>
+    </section>
+
+    <section>
+      <span class="etiqueta" id="pend-titulo">Tres preguntas pendientes</span>
+      <h3>Por dónde empezar</h3>
+      <p class="pequeno suave">Primero lo que no puede fallar.</p>
+      <ul class="lista" id="pendientes"></ul>
+    </section>
+
+    <section class="cierre">
+      <p>Estas preguntas son las que me hago con cada patrimonio, y sobre ellas escribo en mi newsletter.</p>
+      <a class="boton" href="https://josedefreitasmfin.com" target="_blank" rel="noopener">Ir a la newsletter</a>
+    </section>
+
+    <div class="acciones">
+      <button class="boton secundario" id="imprimir">Guardar o imprimir en PDF</button>
+      <button class="enlace" id="repetir">Volver a empezar</button>
+    </div>
+  </section>
+
+  <footer class="aviso">
+    <div class="aviso-texto">
+    <h3>Sobre este Diagnóstico</h3>
+    <p>Este Diagnóstico sirve para ordenar tus propias decisiones. No es el test de idoneidad que una entidad debe hacerte antes de asesorarte, que recoge tus conocimientos y experiencia, tu situación financiera y tus objetivos de inversión para poder recomendarte productos. No es asesoramiento personalizado ni una recomendación de inversión. Tus respuestas se quedan en tu navegador: nadie las recibe.</p>
+    </div>
+    <div class="pie"><img src="img/jdf_burdeos.svg" alt=""><span>José de Freitas, MFin · <a href="https://josedefreitasmfin.com">josedefreitasmfin.com</a></span></div>
+  </footer>
+</main>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* Diagnóstico patrimonial · José de Freitas, MFin
+   Paleta: marfil, burdeos, café y verde botella. Tipografías con licencia SIL OFL 1.1 (fuentes/OFL.txt). */
+
+@font-face{font-family:"Libre Baskerville";src:url(fuentes/libre-baskerville-400-normal.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(fuentes/libre-baskerville-700-normal.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fuentes/spectral-400-normal.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fuentes/spectral-400-italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fuentes/spectral-600-normal.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url(fuentes/archivo-narrow-600-normal.ttf) format("truetype");font-weight:600;font-display:swap}
+
+:root{
+  --marfil:#F7F2E0; --burdeos:#5B0015; --cafe:#2D120D; --botella:#0F4D3A;
+  --linea:#D9CDB4; --suave:#6A4B42; --papel:#FBF8EE;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfil);color:var(--cafe);font:19px/1.6 "Spectral",Georgia,serif}
+.marco{max-width:680px;margin:0 auto;padding:28px 20px 64px}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.3;margin:0}
+h1{font-size:34px}
+h2{font-size:25px}
+h3{font-size:19px}
+p{margin:0 0 1em}
+a{color:var(--burdeos)}
+.etiqueta{font:600 13px/1 "Archivo Narrow",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--burdeos)}
+.suave{color:var(--suave)}
+.pequeno{font-size:15px;line-height:1.5}
+
+/* Cabecera */
+.cabecera{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--linea);margin-bottom:34px}
+.cabecera img{width:40px;height:40px}
+.cabecera .firma{font-family:"Libre Baskerville",Georgia,serif;font-size:16px}
+
+/* Progreso */
+.progreso{position:sticky;top:0;z-index:5;background:var(--marfil);padding:12px 0 14px;margin:-8px 0 22px}
+.progreso .barra{height:3px;background:var(--linea);border-radius:2px;overflow:hidden}
+.progreso .barra i{display:block;height:100%;background:var(--burdeos);width:0;transition:width .3s}
+.progreso .texto{display:flex;justify-content:space-between;margin-bottom:8px}
+
+/* Pasos */
+.paso{display:none}
+.paso.activo{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.paso > header{margin-bottom:26px}
+.paso > header h2{margin:10px 0 6px}
+.paso > header p{font-style:italic;color:var(--suave);margin:0}
+
+/* Preguntas */
+.pregunta{margin:0 0 30px;padding:0;border:0}
+.pregunta legend{padding:0;margin-bottom:12px;font-size:19px;line-height:1.45}
+.pregunta legend b{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;color:var(--burdeos);margin-right:6px}
+.pregunta.espejo{background:var(--papel);border-left:3px solid var(--burdeos);padding:16px 18px 6px;margin-left:-2px}
+.pregunta.espejo .etiqueta{display:block;margin-bottom:10px}
+.opciones{display:grid;gap:8px}
+.opcion{position:relative}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:#fff;border:1px solid var(--linea);border-radius:6px;cursor:pointer;font-size:17px;line-height:1.35;transition:border-color .15s,background .15s}
+.opcion label::before{content:"";flex:0 0 16px;height:16px;border-radius:50%;border:1.5px solid var(--suave);box-sizing:border-box}
+.opcion label:hover{border-color:var(--suave)}
+.opcion input:checked + label{border-color:var(--burdeos);background:#FFFDF6}
+.opcion input:checked + label::before{border:5px solid var(--burdeos)}
+.opcion input:focus-visible + label{outline:2px solid var(--burdeos);outline-offset:2px}
+
+/* Parte 1 */
+.reparto{display:grid;gap:16px;margin:8px 0 18px}
+.reparto label{display:block;font-size:17px;margin-bottom:4px}
+.reparto .fila{display:flex;align-items:center;gap:14px}
+.reparto input[type=range]{flex:1;accent-color:var(--burdeos);height:28px}
+.reparto output{font:600 15px "Archivo Narrow",system-ui,sans-serif;min-width:48px;text-align:right}
+.suma{font:600 15px "Archivo Narrow",system-ui,sans-serif;letter-spacing:.06em;padding:10px 14px;border:1px solid var(--linea);border-radius:6px;background:#fff}
+.suma.ok{border-color:var(--botella);color:var(--botella)}
+
+/* Botones */
+.acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.boton{appearance:none;border:1px solid var(--burdeos);background:var(--burdeos);color:var(--marfil);font:600 15px "Archivo Narrow",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+.boton:hover{background:#470010}
+.boton.secundario{background:transparent;color:var(--burdeos)}
+.boton.secundario:hover{background:#efe6cf}
+.enlace{background:none;border:0;padding:0;color:var(--suave);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
+
+/* Portada */
+.portada h1{margin:8px 0 18px}
+.portada .entrada{font-size:21px}
+.datos{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0;padding:16px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.datos div{font-size:15px;color:var(--suave)}
+.datos strong{display:block;font:400 24px "Libre Baskerville",Georgia,serif;color:var(--cafe)}
+.aviso-corto{font-size:15px;color:var(--suave);font-style:italic}
+
+/* Resultado */
+.resultado section{margin:0 0 40px}
+.resultado section > h3{margin:6px 0 8px}
+.leyenda{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--suave);margin:12px 0 16px}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.mapa{border-top:1px solid var(--linea)}
+.mapa .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.mapa .fila .nombre .etiqueta{display:block;margin-bottom:4px}
+.mapa .fila .nombre i{font-size:16px;color:var(--suave)}
+.mapa .puntos{display:flex;flex-wrap:nowrap;gap:7px}
+.mapa .resumen{grid-column:1 / -1;font-size:14px;color:var(--suave)}
+.punto{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--burdeos);display:inline-block;flex:0 0 18px}
+.punto.claro{background:var(--burdeos)}
+.punto.revisar{background:linear-gradient(90deg,var(--burdeos) 50%,transparent 50%)}
+.punto.decidir{background:transparent}
+.lista{list-style:none;padding:0;margin:12px 0 0}
+.lista li{padding:12px 0 12px 18px;border-bottom:1px solid var(--linea);position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:22px;width:7px;height:7px;background:var(--burdeos)}
+.lista li .etiqueta{display:block;margin-bottom:4px}
+.lista li em{display:block;color:var(--suave);font-size:16px;margin-top:4px}
+.foto{display:flex;height:16px;border-radius:3px;overflow:hidden;margin:12px 0 8px;border:1px solid var(--linea)}
+.foto i{display:block;height:100%}
+.foto-leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--suave)}
+.foto-leyenda b{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:0}
+.cierre{background:var(--burdeos);color:var(--marfil);padding:26px 24px;border-radius:4px}
+.cierre p{font-family:"Libre Baskerville",Georgia,serif;font-size:19px;line-height:1.5}
+.cierre .boton{background:var(--marfil);color:var(--burdeos);border-color:var(--marfil)}
+.cierre .boton:hover{background:#fff}
+.fecha{font-size:14px;color:var(--suave)}
+
+/* Aviso y pie */
+.aviso{margin-top:48px;padding-top:20px;border-top:1px solid var(--linea);font-size:15px;line-height:1.55;color:var(--suave)}
+.aviso h3{font-size:15px;color:var(--cafe);margin-bottom:8px}
+.pie{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:14px;color:var(--suave)}
+.pie img{width:28px;height:28px}
+
+@media (max-width:520px){
+  body{font-size:18px}
+  h1{font-size:28px}
+  h2{font-size:22px}
+  .marco{padding:20px 16px 48px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .progreso,.acciones,.no-imprimir,.portada,.paso:not(.resultado){display:none !important}
+  .paso.resultado{display:block !important;animation:none}
+  .marco{max-width:none;padding:0}
+  .cierre{background:#fff;color:var(--cafe);border:1px solid var(--burdeos)}
+  .cierre .boton{display:none}
+  .resultado section{break-inside:avoid}
+  .punto,.foto i,.lista li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.caja-ns{background:#fff;border:1px solid var(--linea);border-left:4px solid var(--burdeos);padding:12px 16px}
+@media (prefers-reduced-motion:reduce){.paso.activo{animation:none}.progreso .barra i{transition:none}}
+
+/* Preguntas sin responder y portada */
+.falta{color:var(--burdeos);font-size:16px;margin:0 0 -10px}
+.pregunta.sin-responder legend{color:var(--burdeos)}
+.pregunta.sin-responder .opciones label{border-color:#C9A5A5}
+.en-portada .aviso-texto{display:none}
+.en-portada .aviso{margin-top:24px}
+@media print{.aviso-texto{display:block !important}}
